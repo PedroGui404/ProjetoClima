@@ -1,0 +1,163 @@
+{
+  "info": {
+    "_postman_id": "n703-api-clima-cidades",
+    "name": "N703 - API Clima Cidades",
+    "description": "Coleção para testar a API de Agregação de Dados Climáticos e Geográficos (N703)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "GET /api/v1/health - Serviço saudável",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Clima por Cidade",
+      "item": [
+        {
+          "name": "GET /api/v1/clima/Fortaleza - Sucesso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clima/Fortaleza",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "clima", "Fortaleza"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/clima/São Paulo - Sucesso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clima/São Paulo",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "clima", "São Paulo"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/clima/CidadeInexistente - Erro 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clima/CidadeInexistente12345",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "clima", "CidadeInexistente12345"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/clima/X - Erro 400 (nome inválido)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/clima/X",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "clima", "X"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cidades por Estado",
+      "item": [
+        {
+          "name": "GET /api/v1/cidades/CE - Sucesso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cidades/CE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "cidades", "CE"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/cidades/CE?limite=5 - Com limite",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cidades/CE?limite=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "cidades", "CE"],
+              "query": [{ "key": "limite", "value": "5" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/cidades/SP - São Paulo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cidades/SP",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "cidades", "SP"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/cidades/XX - Erro 404 (UF inexistente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cidades/XX",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "cidades", "XX"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/cidades/ceara - Erro 400 (sigla inválida)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cidades/ceara",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "cidades", "ceara"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

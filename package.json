@@ -1,0 +1,16 @@
+{
+  "name": "api-clima-cidades",
+  "version": "1.0.0",
+  "description": "API de Agregação de Dados Climáticos e Geográficos - N703",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node tests/run_tests.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.7",
+    "cors": "^2.8.5"
+  }
+}
